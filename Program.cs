@@ -3,7 +3,7 @@
 using System.Runtime.InteropServices;
 
 string mensagemDeBoasVindas = "\nBoas Vindas ao Screen sound";
-//List<string> listaDasBandas = new List<string>{"U2", "Pink Floyd", "Metallica"};
+
 Dictionary<string, List<int>> bandasRegistradas = new Dictionary<string, List<int>>();
 bandasRegistradas.Add("U2", new List<int>{10, 9, 8});
 bandasRegistradas.Add("Pink Floyd", new List<int>{10, 9, 9});
@@ -130,11 +130,11 @@ string nomeDaBanda = Console.ReadLine()!;
 
 if (bandasRegistradas.ContainsKey(nomeDaBanda))
 {
-    var notas = bandasRegistradas[nomeDaBanda];
+    List<int> notasDaBanda = bandasRegistradas[nomeDaBanda];
     
-    if (notas.Count > 0)
+    if (notasDaBanda.Count > 0)
     {
-        Console.WriteLine($"A média da banda {nomeDaBanda} é: {notas.Average():F2}");
+        Console.WriteLine($"A média da banda {nomeDaBanda} é: {notasDaBanda.Average():F2}");
         Thread.Sleep(3000);
         ExibirOpcoesDoMenu();
     }
