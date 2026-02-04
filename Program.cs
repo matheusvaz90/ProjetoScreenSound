@@ -21,6 +21,7 @@ void ExibirLogo()
 }
 void ExibirOpcoesDoMenu()
 {
+    ExibirLogo();
     Console.WriteLine("\nDigite 1 para registrar uma banda:");
     Console.WriteLine("Digite 2 para mostrar todas as bandas: ");
     Console.WriteLine("Digite 3 para avaliar uma banda:");
@@ -58,10 +59,11 @@ void RegistrarBanda()
     
     Thread.Sleep(1000);
     Console.Clear();
+    
     ExibirOpcoesDoMenu();
 }
 
-ExibirLogo();
+
 
 
 void MostrarBandasRegistradas()
@@ -77,8 +79,10 @@ void MostrarBandasRegistradas()
     Console.WriteLine("\nPressione uma tecla para voltar ao menu principal.");
     Console.ReadKey();
     Console.Clear();
+    
     ExibirOpcoesDoMenu();
 }
+
 
 void ExibirTituloDaOpcao(string titulo)
 {
@@ -103,6 +107,7 @@ void AvaliarUmaBanda()
         Console.WriteLine($"A nota {notaDaBanda} foi registrada com sucesso para a banda {nomeDaBanda}.");
         Thread.Sleep(1000);
         Console.Clear();
+        
         ExibirOpcoesDoMenu();
     }
     else
@@ -111,11 +116,11 @@ void AvaliarUmaBanda()
         Console.WriteLine("Pressione uma tecla para voltar ao menu principal.");
         Console.ReadKey();
         Console.Clear();    
+        
         ExibirOpcoesDoMenu();
         
     }
 }
-
 
 
 void ExibirMediaBanda(){
@@ -136,12 +141,14 @@ if (bandasRegistradas.ContainsKey(nomeDaBanda))
     {
         Console.WriteLine($"A média da banda {nomeDaBanda} é: {notasDaBanda.Average():F2}");
         Thread.Sleep(3000);
+        Console.Clear();
         ExibirOpcoesDoMenu();
     }
     else
     {
         Console.WriteLine($"A banda {nomeDaBanda} está registrada, mas não tem notas.");
         Thread.Sleep(3000);
+        Console.Clear();
         ExibirOpcoesDoMenu();
     }
 }
@@ -150,7 +157,7 @@ else
     Console.WriteLine($"A banda {nomeDaBanda} não foi encontrada.");
     Console.WriteLine("Pressione uma tecla para voltar ao menu principal.");
     Console.ReadKey();
-    Console.Clear();    
+    Console.Clear();        
     ExibirOpcoesDoMenu();
 }
 
